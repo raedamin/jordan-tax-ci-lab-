@@ -1,0 +1,49 @@
+name: Jordan Tax CI Quality Gate
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test-and-verify:
+    name: JUnit 5 & JaCoCo Quality Gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 with Maven cache
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Run JUnit 5 tests and enforce JaCoCo coverage gate
+        run: mvn -B clean verify
+
+      - name: Publish JUnit Test Summary
+        if: always()
+        run: |
+          echo "### CI Quality Gate Summary" >> $GITHUB_STEP_SUMMARY
+          echo "- **Build Tool:** Maven + JUnit 5 + JaCoCo" >> $GITHUB_STEP_SUMMARY
+          echo "- **Coverage Gate:** Minimum 90% Line / 85% Branch Coverage" >> $GITHUB_STEP_SUMMARY
+
+      - name: Upload Surefire Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-junit-reports
+          path: target/surefire-reports/
+          retention-days: 7
+
+      - name: Upload JaCoCo HTML Coverage Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-coverage-report
+          path: target/site/jacoco/
+          retention-days: 7
