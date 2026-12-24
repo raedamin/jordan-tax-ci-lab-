@@ -6,7 +6,7 @@ public class JordanTaxCalculator {
     private static final double FAMILY_BASE_EXEMPTION = 18_000.0;
     private static final double RECEIPT_ALLOWANCE_PER_PERSON = 1_000.0;
     private static final int MAX_ELIGIBLE_CHILDREN = 3;
-    private static final double MAX_FAMILY_EXEMPTION_CAP = 23_000.0;
+    private static final double MAX_FAMILY_EXEMPTION_CAP = 22_000.0;
     private static final double NATIONAL_CONTRIBUTION_THRESHOLD = 200_000.0;
 
     public double calculateExemption(boolean supportsFamily, int childrenCount, double documentedReceipts) {
