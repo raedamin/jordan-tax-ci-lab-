@@ -49,7 +49,7 @@ class JordanTaxCalculatorTest {
     }
 
     @Test
-    @DisplayName("Should throw exception for negative gross income")
+    @DisplayName("Should throw exception for negative gross income!")
     void testNegativeIncomeThrowsException() {
         assertThrows(IllegalArgumentException.class,
             () -> calculator.calculateAnnualTax(-1.0, false, 0, 0.0));
